@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Forest — Technical Showcase</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="3D forest technical showcase"></div>
+      <aside class="hud" aria-label="Controls and diagnostics">
+        <p class="eyebrow">FOREST · TECHNICAL SHOWCASE</p>
+        <p class="controls">W/S — trail · Shift — run · P — auto-walk · R — reset · H — HUD · Q — quality · M — audio · F — tour · B — bench</p>
+        <p id="status" aria-live="off">Loading…</p>
+      </aside>
+      <section id="bench-report" class="bench-report bench-report--hidden" aria-label="Benchmark report">
+        <div class="bench-report__head">
+          <strong>Benchmark Report</strong>
+          <div class="bench-report__actions">
+            <button id="bench-copy" type="button">Copiar</button>
+            <button id="bench-close" type="button">Fechar</button>
+          </div>
+        </div>
+        <pre id="bench-text"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

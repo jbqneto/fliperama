@@ -1,0 +1,1112 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hearth & Ale — prévia 2D offline</title><style>:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #eee1c8;
+  background: #191c18;
+  font-synthesis: none;
+  --gold: #e4bd7a;
+  --line: #5b4935;
+  --panel: #27231d;
+  --muted: #b9ab94;
+  --green: #a4c391;
+  --red: #e39478;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: #eee1c8;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #393127;
+  padding: 0.5rem 0.65rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #54432d;
+  border-color: var(--gold);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.game {
+  max-width: 1800px;
+  margin: auto;
+  padding: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 20px;
+  background: #2c261e;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.brand small,
+.panel-title small,
+.goal small {
+  color: var(--gold);
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  font-weight: 650;
+}
+.brand h1 {
+  font:
+    700 29px Georgia,
+    serif;
+  margin: 3px 0;
+  color: #f2d5a1;
+  white-space: nowrap;
+}
+.brand h1 span {
+  color: #b89459;
+}
+.metrics {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.metrics div {
+  display: grid;
+  gap: 2px;
+}
+.metrics small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.metrics strong {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+}
+.metrics em {
+  color: var(--gold);
+  font-size: 14px;
+  font-style: normal;
+}
+.positive {
+  color: var(--green);
+}
+.negative {
+  color: var(--red);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 580px;
+  flex: 1;
+  gap: 12px;
+}
+.world {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #252c24;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+}
+.day {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #26221de8;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  width: 210px;
+  pointer-events: none;
+}
+.day small {
+  font-weight: bold;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.day span,
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.progress {
+  height: 5px;
+  background: #514537;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress i {
+  height: 100%;
+  display: block;
+  background: var(--gold);
+  transition: width 0.15s;
+}
+.hint {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: #222019df;
+  padding: 8px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: auto;
+  max-height: calc(100vh - 150px);
+  min-height: 580px;
+}
+.panel-title {
+  padding: 18px 16px 8px;
+}
+.panel-title h2 {
+  font:
+    700 23px Georgia,
+    serif;
+  margin: 4px 0;
+}
+.tabs {
+  display: flex;
+  gap: 5px;
+  padding: 8px 12px;
+}
+.tabs button {
+  flex: 1;
+  font-size: 12px;
+}
+.active {
+  border-color: var(--gold);
+  background: #564229;
+  color: #ffe1a0;
+}
+.section {
+  border-top: 1px solid var(--line);
+  padding: 13px 15px;
+}
+.section h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #edcf98;
+  display: flex;
+  justify-content: space-between;
+}
+.section h4 {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 12px 0 5px;
+}
+.employee {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0;
+}
+.employee > div {
+  flex: 1;
+  min-width: 0;
+}
+.employee strong,
+.hire span {
+  font-size: 12px;
+}
+.employee small,
+.hire small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.employee button {
+  font-size: 10px;
+  padding: 5px;
+}
+.hire {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  margin: 5px 0;
+}
+.hire b {
+  font-size: 12px;
+  color: var(--gold);
+}
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.primary {
+  background: #78582f;
+  border-color: #bc9556;
+  color: #ffefcd;
+  font-weight: 700;
+}
+.wide {
+  width: 100%;
+  margin: 4px 0;
+}
+.gridmap {
+  display: grid;
+  gap: 2px;
+}
+.gridmap button {
+  aspect-ratio: 1;
+  padding: 0;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1;
+  border: 1px solid #554637;
+  border-radius: 2px;
+  background: #65523c;
+}
+.gridmap button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.gridmap .table {
+  background: #9e6d3c;
+}
+.gridmap .chair {
+  background: #785331;
+}
+.gridmap .fixed {
+  background: #6f6b61;
+}
+.gridmap .entry {
+  background: #526348;
+}
+.gridmap .valid {
+  background: #536a45;
+  border-color: #849b62;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid #42382d;
+}
+.goal {
+  display: grid;
+  gap: 7px;
+}
+.goal strong {
+  font-size: 13px;
+}
+.goal span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: #29241c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.notice {
+  font-size: 12px;
+  color: #deccab;
+}
+.controls {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.footnote {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .world {
+    min-height: 450px;
+  }
+  .panel {
+    min-height: 0;
+    max-height: none;
+  }
+  .top {
+    flex-wrap: wrap;
+  }
+  .metrics {
+    gap: 16px;
+  }
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .game {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+#root .game {
+  max-width: none;
+  padding: 10px;
+  gap: 8px;
+  background: radial-gradient(ellipse at center, #674128, #21150f 80%);
+}
+#root .top,
+#root .panel,
+#root .bottom,
+#root .world {
+  border: 1px solid #aa7840;
+  box-shadow:
+    inset 0 0 0 3px #241810,
+    0 2px 6px #170e08;
+  border-radius: 7px;
+}
+#root .top,
+#root .bottom {
+  background: linear-gradient(#49301e, #2c1c14);
+  padding: 9px 16px;
+}
+#root .brand,
+#root h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.brand img {
+  width: 42px;
+}
+#root h4 img {
+  width: 24px;
+}
+#root .metrics {
+  flex: 1;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+#root .metrics div {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 7px;
+}
+.metrics img {
+  grid-row: span 2;
+  width: 30px;
+}
+#root .metrics small {
+  color: #ead3a9;
+  font-size: 12px;
+}
+#root .metrics strong {
+  font-size: 19px;
+}
+#root button:where(:not(.gridmap button)) {
+  background: linear-gradient(#644328, #412a1b);
+  border-color: #966839;
+  box-shadow: 0 2px 2px #20140955;
+}
+#root button:not(:disabled):hover,
+#root button.active {
+  border-color: #ffda8b;
+  background: #875525;
+}
+#root .controls button {
+  font-size: 13px;
+  font-weight: bold;
+}
+#root .controls .primary,
+#root .wide.primary {
+  background: linear-gradient(#597039, #344722);
+  border: 1px solid #d5b368;
+  padding: 11px 18px;
+  font:
+    bold 17px Georgia,
+    serif;
+}
+#root .controls .primary:hover,
+#root .wide.primary:hover {
+  background: #627d42;
+}
+#root .panel {
+  background: linear-gradient(110deg, #352115, #281c14);
+  --muted: #d6bea0;
+  --line: #694625;
+  scrollbar-color: #916b41 #332114;
+}
+#root .panel-title {
+  padding: 10px 15px 3px;
+}
+#root .panel-title small {
+  display: none;
+}
+#root .panel-title h2 {
+  color: #ffdc99;
+  text-align: center;
+}
+#root .section {
+  padding: 10px 14px;
+}
+#root .section h3 {
+  margin-bottom: 6px;
+  font:
+    bold 18px Georgia,
+    serif;
+}
+#root .employee small,
+#root .employee button,
+#root .hire small {
+  font-size: 12px;
+}
+#root .hire {
+  background: linear-gradient(105deg, #ecd5a6, #d4ad74);
+  color: #322016;
+  padding: 6px 10px;
+}
+#root button.hire:hover:not(:disabled) {
+  background: #ffe5b2;
+}
+#root .hire b,
+#root .hire small {
+  color: #5d3618;
+}
+#root .hire span,
+#root .employee strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+#root .hire small {
+  font-weight: 400;
+}
+#root .notice {
+  font-size: 14px;
+  color: #ffe1a7;
+}
+#root .day {
+  width: auto;
+  padding: 8px 12px;
+  top: 10px;
+  left: 10px;
+}
+#root .day span {
+  font-size: 12px;
+  color: #f6e5ca;
+}
+#root .day .negative {
+  color: #ff947a;
+}
+#root .tabs {
+  position: sticky;
+  top: 0;
+  background: #332114;
+  z-index: 1;
+}
+@media (min-width: 901px) {
+  #root .game {
+    height: 100dvh;
+    min-height: 540px;
+  }
+  #root .workspace {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) clamp(294px, 24vw, 365px);
+    gap: 8px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #root .panel,
+  #root .world {
+    min-height: 0;
+    max-height: none;
+  }
+}
+@media (max-width: 1350px) {
+  #root .top {
+    gap: 12px;
+  }
+  #root .brand h1 {
+    font-size: 23px;
+  }
+  #root .metrics img {
+    width: 22px;
+  }
+  #root .controls button {
+    padding: 7px;
+  }
+}
+@media (max-width: 1150px) {
+  #root .metrics img,
+  .brand img {
+    display: none;
+  }
+  #root .metrics div {
+    grid-template-columns: auto;
+  }
+  #root .top {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  #root .role {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  #root h4 {
+    grid-column: 1/-1;
+    margin: 4px 0;
+  }
+  #root .hire {
+    display: grid;
+    justify-content: center;
+    text-align: center;
+    padding: 7px 1px;
+    gap: 4px;
+    margin: 0 0 5px;
+  }
+  #root .hire span {
+    font-size: 12px;
+  }
+  #root .hire small {
+    font-size: 10px;
+  }
+  #root .section {
+    padding: 8px 10px;
+  }
+  #root .muted {
+    margin: 5px 0;
+  }
+}
+
+.offline-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:24px;max-width:740px;margin:0 auto}.offline-grid button{aspect-ratio:1;min-width:0;padding:0;position:relative;font-size:clamp(10px,2vw,20px);background:#8c6b47}.offline-grid .table{background:#533820}.offline-grid .chair{background:#b88c57}.offline-grid .fixed{background:#5b6260}.offline-grid .entry{background:#698054}.offline-grid .valid{outline:2px solid #a4c391;outline-offset:-2px}.offline-grid .actor{position:absolute;inset:auto 2px 2px;font-size:12px;color:#fff4db;text-shadow:0 1px 3px #111}.offline-grid button:disabled{opacity:1}.offline-world{padding:18px;min-height:0}.offline-world h2{font:700 22px Georgia,serif;color:#f2d5a1;margin:0}.offline-world p{font-size:12px;color:#c9b99d}.offline-actions{display:flex;gap:6px;flex-wrap:wrap}.offline-report{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}.offline-report b{color:#e4bd7a}</style></head><body><main class="game"><header class="top"><div class="brand"><small>FIRST PLAYABLE · PREVIEW OFFLINE 2D</small><h1>Hearth <span>&amp;</span> Ale</h1></div><div class="metrics" id="metrics"></div></header><div class="workspace"><section class="world offline-world"><h2 id="day"></h2><p>Maquete lógica do salão · ◈ mesa · • cadeira · C cozinheiro · A atendente · ● cliente. Esta prévia não representa a arte 3D.</p><div id="board" class="offline-grid"></div><div id="actions" class="offline-actions"></div><p id="status" role="status"></p><div class="offline-report" id="report"></div></section><aside class="panel"><div class="panel-title"><small>GERENCIAMENTO</small><h2>Equipe e salão</h2></div><div id="staff" class="section"></div><div id="tables" class="section"></div><div id="history" class="section"></div></aside></div><p class="footnote">Demonstração da mesma simulação TypeScript. Não precisa de npm, internet ou servidor. A versão 3D está em src/.</p></main><script>const modules={"./config.ts":function(require,exports){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TIERS = exports.RULES = void 0;
+exports.RULES = {
+    width: 12, height: 10, cellMeters: 1, initialCash: 500, tablePrice: 45,
+    tableResale: 22, mealPrice: 12, mealCost: 3, openTicks: 120,
+    maxDayTicks: 240, eatTicks: 5, maxWait: 42, baseArrivalTicks: 6,
+    maxCooks: 3, maxWaiters: 6, maxCustomers: 80,
+    unlockProfit: 250, unlockReputation: 65,
+};
+exports.TIERS = {
+    cook: [
+        { name: 'Aprendiz', wage: 15, quality: 40, speed: 1 },
+        { name: 'Experiente', wage: 30, quality: 70, speed: 1 },
+        { name: 'Mestre', wage: 60, quality: 95, speed: 1 },
+    ],
+    waiter: [
+        { name: 'Aprendiz', wage: 10, quality: 0, speed: 1 },
+        { name: 'Experiente', wage: 25, quality: 0, speed: 1.5 },
+        { name: 'Especialista', wage: 45, quality: 0, speed: 2 },
+    ],
+};
+
+},
+"./grid.ts":function(require,exports){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.seats = exports.footprint = exports.neighbors = exports.distance = exports.same = exports.inside = exports.key = exports.FIXED = exports.KITCHEN = exports.ENTRANCE = void 0;
+exports.blocked = blocked;
+exports.path = path;
+exports.seatAccess = seatAccess;
+exports.placementError = placementError;
+exports.comfortAt = comfortAt;
+const config_ts_1 = require("./config.ts");
+exports.ENTRANCE = { x: 0, z: 5 };
+exports.KITCHEN = { x: 10, z: 1 };
+exports.FIXED = [{ x: 10, z: 0 }, { x: 11, z: 0 }, { x: 11, z: 1 }, { x: 11, z: 2 }];
+const offsets = [{ x: 0, z: 0 }, { x: 1, z: 0 }, { x: -1, z: 0 }, { x: 0, z: 1 }, { x: 0, z: -1 }];
+const key = (c) => `${c.x},${c.z}`;
+exports.key = key;
+const inside = (c) => Number.isInteger(c.x) && Number.isInteger(c.z) && c.x >= 0 && c.x < config_ts_1.RULES.width && c.z >= 0 && c.z < config_ts_1.RULES.height;
+exports.inside = inside;
+const same = (a, b) => a.x === b.x && a.z === b.z;
+exports.same = same;
+const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.z - b.z);
+exports.distance = distance;
+const neighbors = (c) => offsets.slice(1).map(o => ({ x: c.x + o.x, z: c.z + o.z }));
+exports.neighbors = neighbors;
+const footprint = (c) => offsets.map(o => ({ x: c.x + o.x, z: c.z + o.z }));
+exports.footprint = footprint;
+const seats = (c) => (0, exports.footprint)(c).slice(1);
+exports.seats = seats;
+function blocked(tables) {
+    return new Set([...exports.FIXED, ...tables.flatMap(t => (0, exports.footprint)(t.center))].map(exports.key));
+}
+// Uniform cost grid: BFS is simpler than A* for a 120-cell map and returns shortest paths.
+function path(from, to, obstacles) {
+    if (!(0, exports.inside)(from) || !(0, exports.inside)(to) || obstacles.has((0, exports.key)(from)) || obstacles.has((0, exports.key)(to)))
+        return null;
+    const q = [from];
+    const parent = new Map([[(0, exports.key)(from), null]]);
+    for (let i = 0; i < q.length; i++) {
+        const c = q[i];
+        if ((0, exports.same)(c, to)) {
+            const out = [];
+            let p = c;
+            while (p) {
+                out.push(p);
+                p = parent.get((0, exports.key)(p)) ?? null;
+            }
+            return out.reverse();
+        }
+        for (const n of (0, exports.neighbors)(c))
+            if ((0, exports.inside)(n) && !obstacles.has((0, exports.key)(n)) && !parent.has((0, exports.key)(n))) {
+                parent.set((0, exports.key)(n), c);
+                q.push(n);
+            }
+    }
+    return null;
+}
+function seatAccess(seat, tables, from) {
+    const b = blocked(tables);
+    const routes = (0, exports.neighbors)(seat).map(c => path(from, c, b)).filter((p) => p !== null);
+    return routes.sort((a, b) => a.length - b.length)[0] ?? null;
+}
+function placementError(center, tables, movingId) {
+    const others = tables.filter(t => t.id !== movingId);
+    const b = blocked(others);
+    for (const c of (0, exports.footprint)(center))
+        if (!(0, exports.inside)(c) || b.has((0, exports.key)(c)) || (0, exports.same)(c, exports.ENTRANCE) || (0, exports.same)(c, exports.KITCHEN))
+            return 'Fora do salão, sobreposição ou passagem reservada.';
+    const next = [...others, { id: movingId ?? -1, center }];
+    const occupied = blocked(next);
+    if (!path(exports.ENTRANCE, exports.KITCHEN, occupied))
+        return 'A cozinha ficaria inacessível.';
+    for (const t of next)
+        for (const seat of (0, exports.seats)(t.center)) {
+            if (!seatAccess(seat, next, exports.ENTRANCE) || !seatAccess(seat, next, exports.KITCHEN))
+                return 'Uma cadeira ficaria sem acesso.';
+        }
+    return null;
+}
+function comfortAt(center, tables) {
+    const b = blocked(tables);
+    let narrow = 0;
+    for (const seat of (0, exports.seats)(center)) {
+        const access = (0, exports.neighbors)(seat).filter(c => (0, exports.inside)(c) && !b.has((0, exports.key)(c)));
+        narrow += Math.max(0, 2 - access.length);
+    }
+    const others = tables.filter(t => !(0, exports.same)(t.center, center));
+    const crowd = others.reduce((sum, t) => sum + Math.max(0, 5 - (0, exports.distance)(t.center, center)) * 7, 0);
+    return Math.max(20, 100 - narrow * 9 - crowd);
+}
+
+},
+"./engine.ts":function(require,exports){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.unlocked = void 0;
+exports.newGame = newGame;
+exports.payroll = payroll;
+exports.profit = profit;
+exports.satisfaction = satisfaction;
+exports.hire = hire;
+exports.fire = fire;
+exports.place = place;
+exports.sell = sell;
+exports.openDay = openDay;
+exports.step = step;
+const config_ts_1 = require("./config.ts");
+const grid_ts_1 = require("./grid.ts");
+const emptyStats = () => ({
+    revenue: 0,
+    ingredients: 0,
+    wages: 0,
+    served: 0,
+    lost: 0,
+    satisfactionSum: 0,
+    ratings: 0,
+});
+const clamp = (v, min = 0, max = 100) => Math.min(max, Math.max(min, v));
+const home = (role) => (role === 'cook' ? { x: 11, z: 0 } : grid_ts_1.KITCHEN);
+function makeEmployee(id, role, tier) {
+    return { id, role, tier, job: null, remaining: 0, returning: 0, route: [], position: { ...home(role) } };
+}
+function newGame(seed = 2026) {
+    return {
+        day: 1,
+        tick: 0,
+        phase: 'planning',
+        cash: config_ts_1.RULES.initialCash,
+        reputation: 50,
+        cumulativeProfit: 0,
+        tables: [
+            { id: 1, center: { x: 3, z: 3 } },
+            { id: 2, center: { x: 7, z: 6 } },
+        ],
+        employees: [makeEmployee(3, 'cook', 0), makeEmployee(4, 'waiter', 0)],
+        customers: [],
+        stats: emptyStats(),
+        history: [],
+        nextId: 5,
+        seed: seed >>> 0,
+        nextArrival: 0,
+        notice: 'Contrate a equipe e organize as mesas antes de abrir.',
+    };
+}
+function payroll(s) {
+    return s.employees.reduce((n, e) => n + config_ts_1.TIERS[e.role][e.tier].wage, 0);
+}
+function profit(s) {
+    return s.stats.revenue - s.stats.ingredients - (s.phase === 'open' ? payroll(s) : s.stats.wages);
+}
+function satisfaction(s) {
+    return s.stats.ratings ? Math.round(s.stats.satisfactionSum / s.stats.ratings) : 0;
+}
+const unlocked = (s) => s.cumulativeProfit >= config_ts_1.RULES.unlockProfit && s.reputation >= config_ts_1.RULES.unlockReputation;
+exports.unlocked = unlocked;
+const ok = (s, notice) => ({ ...s, notice });
+function hire(s, role, tier) {
+    if (s.phase !== 'planning')
+        return ok(s, 'Contrate antes de abrir.');
+    const cap = role === 'cook' ? config_ts_1.RULES.maxCooks : config_ts_1.RULES.maxWaiters;
+    if (s.employees.filter((e) => e.role === role).length >= cap)
+        return ok(s, 'Limite de funcionários atingido.');
+    if (s.cash < payroll(s) + config_ts_1.TIERS[role][tier].wage)
+        return ok(s, 'Caixa insuficiente para reservar os salários.');
+    return {
+        ...s,
+        employees: [...s.employees, makeEmployee(s.nextId, role, tier)],
+        nextId: s.nextId + 1,
+        notice: 'Funcionário contratado.',
+    };
+}
+function fire(s, id) {
+    if (s.phase !== 'planning')
+        return ok(s, 'Demita antes de abrir.');
+    return { ...s, employees: s.employees.filter((e) => e.id !== id), notice: 'Equipe atualizada.' };
+}
+function place(s, center, movingId) {
+    if (s.phase !== 'planning')
+        return ok(s, 'Organize as mesas antes de abrir.');
+    if (movingId !== undefined && !s.tables.some((t) => t.id === movingId))
+        return ok(s, 'Mesa não encontrada.');
+    if (movingId === undefined && s.cash - config_ts_1.RULES.tablePrice < payroll(s))
+        return ok(s, 'Caixa insuficiente após reservar salários.');
+    const err = (0, grid_ts_1.placementError)(center, s.tables, movingId);
+    if (err)
+        return ok(s, err);
+    if (movingId !== undefined)
+        return {
+            ...s,
+            tables: s.tables.map((t) => (t.id === movingId ? { ...t, center: { ...center } } : t)),
+            notice: 'Mesa movida.',
+        };
+    return {
+        ...s,
+        cash: s.cash - config_ts_1.RULES.tablePrice,
+        nextId: s.nextId + 1,
+        tables: [...s.tables, { id: s.nextId, center: { ...center } }],
+        notice: 'Mesa comprada.',
+    };
+}
+function sell(s, id) {
+    if (s.phase !== 'planning')
+        return ok(s, 'Venda mesas antes de abrir.');
+    if (!s.tables.some((t) => t.id === id))
+        return s;
+    return {
+        ...s,
+        tables: s.tables.filter((t) => t.id !== id),
+        cash: s.cash + config_ts_1.RULES.tableResale,
+        notice: 'Mesa vendida.',
+    };
+}
+function openDay(s) {
+    if (s.phase !== 'planning')
+        return s;
+    if (!s.tables.length ||
+        !s.employees.some((e) => e.role === 'cook') ||
+        !s.employees.some((e) => e.role === 'waiter'))
+        return ok(s, 'É necessário pelo menos um cozinheiro, um atendente e uma mesa.');
+    if (s.cash < payroll(s) + config_ts_1.RULES.mealCost)
+        return ok(s, 'Caixa insuficiente para abrir.');
+    return {
+        ...s,
+        phase: 'open',
+        tick: 0,
+        nextArrival: 0,
+        stats: emptyStats(),
+        customers: [],
+        employees: s.employees.map((e) => makeEmployee(e.id, e.role, e.tier)),
+        notice: 'Taverna aberta.',
+    };
+}
+function random(s) {
+    s.seed = (Math.imul(s.seed, 1664525) + 1013904223) >>> 0;
+    return s.seed / 4294967296;
+}
+function rate(s, value) {
+    s.stats.satisfactionSum += clamp(value);
+    s.stats.ratings++;
+}
+function leave(s, c) {
+    s.customers = s.customers.filter((x) => x.id !== c.id);
+    const route = (0, grid_ts_1.seatAccess)(c.position, s.tables, grid_ts_1.ENTRANCE);
+    if (route)
+        (s.departures ??= []).push({ id: c.id, position: c.position, route: route.reverse() });
+}
+function lost(s, c) {
+    s.stats.lost++;
+    rate(s, 20);
+    if (c) {
+        leave(s, c);
+        for (const e of s.employees)
+            if (e.job === c.id) {
+                e.job = null;
+                e.remaining = 0;
+                if (e.role === 'waiter')
+                    returnToKitchen(s, e);
+            }
+    }
+}
+function arrive(s) {
+    const available = s.tables
+        .flatMap((t) => (0, grid_ts_1.seats)(t.center).map((cell, index) => ({ t, cell, index })))
+        .filter((a) => !s.customers.some((c) => c.tableId === a.t.id && c.seat === a.index) &&
+        !s.departures?.some((d) => (0, grid_ts_1.same)(d.position, a.cell)));
+    const choices = available
+        .map((a) => ({ ...a, route: (0, grid_ts_1.seatAccess)(a.cell, s.tables, grid_ts_1.ENTRANCE) }))
+        .filter((a) => a.route !== null);
+    if (!choices.length || s.customers.length >= config_ts_1.RULES.maxCustomers) {
+        lost(s);
+        return;
+    }
+    const a = choices[Math.floor(random(s) * choices.length)];
+    s.customers.push({
+        id: s.nextId++,
+        tableId: a.t.id,
+        seat: a.index,
+        stage: 'walking',
+        arrived: s.tick,
+        position: { ...grid_ts_1.ENTRANCE },
+        route: a.route.slice(1),
+        remaining: 0,
+        quality: 0,
+        service: 0,
+    });
+}
+function finish(s) {
+    s.stats.wages = payroll(s);
+    s.cash -= s.stats.wages;
+    const p = s.stats.revenue - s.stats.ingredients - s.stats.wages;
+    const rating = satisfaction(s);
+    s.cumulativeProfit += p;
+    s.reputation = clamp(Math.round(s.reputation * 0.65 + rating * 0.35));
+    s.history.push({ ...s.stats, day: s.day, profit: p, satisfaction: rating });
+    s.day++;
+    s.phase = 'planning';
+    s.departures = [];
+    s.customers = [];
+    s.employees = s.employees.map((e) => makeEmployee(e.id, e.role, e.tier));
+    s.notice = `Dia encerrado. Resultado operacional: ${p} moedas.`;
+    return s;
+}
+function returnToKitchen(s, e) {
+    e.route = ((0, grid_ts_1.path)(e.position, grid_ts_1.KITCHEN, (0, grid_ts_1.blocked)(s.tables)) ?? [grid_ts_1.KITCHEN]).slice(1);
+    e.returning = Math.max(1, Math.ceil(e.route.length / config_ts_1.TIERS.waiter[e.tier].speed));
+}
+function moveThroughHall(s) {
+    const walkers = [
+        ...(s.departures ?? []),
+        ...s.customers.filter((c) => c.stage === 'walking'),
+        ...s.employees.filter((e) => e.role === 'waiter'),
+    ];
+    const budget = new Map(walkers.map((w) => [w.id, 1]));
+    for (const e of s.employees) {
+        const time = e.returning || e.remaining;
+        if (time)
+            budget.set(e.id, Math.ceil(e.route.length / time));
+    }
+    const delayed = new Set();
+    // Each substep reserves an entire chain, including reciprocal lane changes.
+    for (let turn = 0; turn < Math.max(0, ...budget.values()); turn++) {
+        const occupied = new Map();
+        for (const w of walkers) {
+            if (!(0, grid_ts_1.same)(w.position, grid_ts_1.ENTRANCE) && !(0, grid_ts_1.same)(w.position, grid_ts_1.KITCHEN))
+                occupied.set((0, grid_ts_1.key)(w.position), w);
+        }
+        const moved = new Set();
+        for (const w of walkers) {
+            if (moved.has(w.id) || !w.route.length || budget.get(w.id) <= turn || delayed.has(w.id))
+                continue;
+            const chain = [];
+            let next = w;
+            while (next && !chain.includes(next)) {
+                if (moved.has(next.id) || !next.route.length || budget.get(next.id) <= turn || delayed.has(next.id))
+                    break;
+                chain.push(next);
+                next = occupied.get((0, grid_ts_1.key)(next.route[0]));
+            }
+            if (next && next !== w) {
+                delayed.add(w.id);
+                continue;
+            }
+            for (const actor of chain)
+                occupied.delete((0, grid_ts_1.key)(actor.position));
+            for (const actor of chain) {
+                actor.position = actor.route.shift();
+                moved.add(actor.id);
+                if (!(0, grid_ts_1.same)(actor.position, grid_ts_1.ENTRANCE) && !(0, grid_ts_1.same)(actor.position, grid_ts_1.KITCHEN))
+                    occupied.set((0, grid_ts_1.key)(actor.position), actor);
+            }
+        }
+    }
+    return delayed;
+}
+// Pure input/output transition. No wall clock, DOM, renderer or global RNG dependencies.
+function step(input) {
+    if (input.phase !== 'open')
+        return input;
+    const s = structuredClone(input);
+    s.tick++;
+    s.departures = (s.departures ?? []).filter((d) => d.route.length);
+    if (s.tick <= config_ts_1.RULES.openTicks && s.tick >= s.nextArrival) {
+        arrive(s);
+        s.nextArrival =
+            s.tick + Math.max(3, Math.round(config_ts_1.RULES.baseArrivalTicks + (50 - s.reputation) / 15 + random(s) * 2));
+    }
+    const delayed = moveThroughHall(s);
+    for (const c of [...s.customers]) {
+        if (c.stage === 'walking') {
+            if (!c.route.length) {
+                const t = s.tables.find((t) => t.id === c.tableId);
+                const seat = (0, grid_ts_1.seats)(t.center)[c.seat];
+                c.position = { ...seat };
+                c.stage = 'ordered';
+            }
+        }
+        else if (c.stage === 'eating') {
+            if (--c.remaining <= 0) {
+                const t = s.tables.find((t) => t.id === c.tableId);
+                s.cash += config_ts_1.RULES.mealPrice;
+                s.stats.revenue += config_ts_1.RULES.mealPrice;
+                s.stats.served++;
+                rate(s, c.quality * 0.4 + c.service * 0.35 + (0, grid_ts_1.comfortAt)(t.center, s.tables) * 0.25);
+                leave(s, c);
+            }
+        }
+        else if (s.tick - c.arrived > config_ts_1.RULES.maxWait)
+            lost(s, c);
+    }
+    for (const e of s.employees) {
+        if (delayed.has(e.id))
+            continue;
+        if (e.returning > 0) {
+            e.returning--;
+            if (!e.returning)
+                e.position = { ...home(e.role) };
+            continue;
+        }
+        if (e.job !== null) {
+            const c = s.customers.find((c) => c.id === e.job);
+            if (!c) {
+                e.job = null;
+                e.remaining = 0;
+                continue;
+            }
+            if (--e.remaining <= 0) {
+                if (e.role === 'cook') {
+                    c.stage = 'ready';
+                    c.quality = config_ts_1.TIERS.cook[e.tier].quality;
+                }
+                else {
+                    c.stage = 'eating';
+                    c.remaining = config_ts_1.RULES.eatTicks;
+                    c.service = clamp(100 - Math.max(0, s.tick - c.arrived - 8) * 2.5);
+                    returnToKitchen(s, e);
+                }
+                e.job = null;
+            }
+            continue;
+        }
+        if (e.role === 'cook') {
+            const c = s.customers.find((c) => c.stage === 'ordered');
+            if (c && s.cash - config_ts_1.RULES.mealCost >= payroll(s)) {
+                s.cash -= config_ts_1.RULES.mealCost;
+                s.stats.ingredients += config_ts_1.RULES.mealCost;
+                c.stage = 'cooking';
+                e.job = c.id;
+                e.remaining = 5;
+            }
+        }
+        else {
+            const c = s.customers.find((c) => c.stage === 'ready');
+            if (c) {
+                const t = s.tables.find((t) => t.id === c.tableId);
+                const route = (0, grid_ts_1.seatAccess)((0, grid_ts_1.seats)(t.center)[c.seat], s.tables, e.position);
+                if (route) {
+                    c.stage = 'serving';
+                    e.job = c.id;
+                    e.route = route.slice(1);
+                    const congestion = (100 - (0, grid_ts_1.comfortAt)(t.center, s.tables)) / 35;
+                    e.remaining = Math.max(1, Math.ceil(e.route.length / config_ts_1.TIERS.waiter[e.tier].speed + congestion + 1));
+                }
+            }
+        }
+    }
+    if (s.tick >= config_ts_1.RULES.maxDayTicks) {
+        for (const c of [...s.customers])
+            lost(s, c);
+        return finish(s);
+    }
+    if (s.tick >= config_ts_1.RULES.openTicks && !s.customers.length && !s.departures.length)
+        return finish(s);
+    return s;
+}
+
+}};const cache={};function require(id){if(cache[id])return cache[id];const exports={};cache[id]=exports;modules[id](require,exports);return exports;}
+const E=require('./engine.ts'),G=require('./grid.ts'),{RULES:R,TIERS}=require('./config.ts');
+let s=E.newGame(), speed=4, placement=null, timer=null;
+const $=id=>document.getElementById(id);const html=(id,v)=>{if($(id).innerHTML!==v)$(id).innerHTML=v;};
+function metric(n,v){return `<div><small>${n}</small><strong>${v}</strong></div>`;}
+function render(){const planning=s.phase==='planning';const disabled=planning?'':'disabled';
+html('metrics',metric('Caixa',s.cash+' ◈')+metric('Resultado',E.profit(s))+metric('Reputação',s.reputation+'%')+metric('Ocupação',s.customers.length+'/'+s.tables.length*4));$('day').textContent=`Dia ${s.day} · ${planning?'Preparação':s.tick>=R.openTicks?'Encerrando':'Aberto'} · ${s.tick}/${R.openTicks} ciclos`;
+const occupied=new Map(s.tables.flatMap(t=>G.footprint(t.center).map((c,i)=>[G.key(c),i===0?'table':'chair'])));const fixed=new Set(G.FIXED.map(G.key));const actors=new Map();for(const a of [...s.customers,...(s.departures??[]),...s.employees]){const k=G.key(a.position),symbol=a.role==='cook'?'C':a.role==='waiter'?'A':'●';actors.set(k,(actors.get(k)||'')+symbol);}
+html('board',Array.from({length:R.width*R.height},(_,i)=>{const c={x:i%R.width,z:Math.floor(i/R.width)},k=G.key(c),type=occupied.get(k)||(fixed.has(k)?'fixed':G.same(c,G.ENTRANCE)||G.same(c,G.KITCHEN)?'entry':'free'),valid=planning&&placement&&!G.placementError(c,s.tables,placement.id);return `<button class="${type} ${valid?'valid':''}" data-cell="${i}" aria-label="Célula ${c.x},${c.z}" ${valid?'':'disabled'}>${type==='table'?'◈':type==='chair'?'•':type==='entry'?'↗':''}<span class="actor">${actors.get(k)||''}</span></button>`;}).join(''));
+html('actions',planning?`<button class="primary" data-action="open">Abrir taverna ▶</button><button data-action="buy" ${s.cash-R.tablePrice<E.payroll(s)?'disabled':''}>Comprar mesa · ${R.tablePrice}</button>${placement?'<button data-action="cancel">Cancelar</button>':''}<button data-action="reset">Novo jogo</button>`:`${[0,1,2,4,8].map(n=>`<button class="${speed===n?'active':''}" data-speed="${n}">${n===0?'Pausa':n+'×'}</button>`).join('')}<button data-action="reset">Novo jogo</button>`);
+$('status').textContent=placement?'Escolha uma posição marcada em verde.':s.notice;
+html('staff',`<h3>Equipe atual</h3>${s.employees.map(e=>`<div class="employee"><div><strong>${e.role==='cook'?'Cozinheiro':'Atendente'} · ${TIERS[e.role][e.tier].name}</strong><small>${TIERS[e.role][e.tier].wage} ◈/dia</small></div><button data-fire="${e.id}" ${disabled}>Demitir</button></div>`).join('')}<p class="muted">Folha diária: ${E.payroll(s)} ◈</p>${Object.entries(TIERS).map(([role,tiers])=>`<h4>${role==='cook'?'Contratar cozinheiro':'Contratar atendente'}</h4>${tiers.map((t,i)=>`<button class="hire" data-hire="${role}:${i}" ${!planning||s.cash<E.payroll(s)+t.wage||s.employees.filter(e=>e.role===role).length>=(role==='cook'?R.maxCooks:R.maxWaiters)?'disabled':''}><span>${t.name}<small>${role==='cook'?'Qualidade '+t.quality+'%':'Velocidade '+t.speed+'×'}</small></span><b>${t.wage} ◈/dia</b></button>`).join('')}`).join('')}`);
+html('tables',`<h3>Mesas · ${s.tables.length*4} lugares</h3>${s.tables.map(t=>`<div class="employee"><div><strong>Mesa ${t.id}</strong><small>Conforto ${G.comfortAt(t.center,s.tables)}%</small></div><button data-move="${t.id}" ${disabled}>Mover</button><button data-sell="${t.id}" ${disabled}>Vender</button></div>`).join('')}`);
+html('history',`<h3>Histórico</h3>${s.history.slice(-5).reverse().map(d=>`<div class="line"><span>Dia ${d.day} · ${d.served} atendidos</span><b>${d.profit}</b></div>`).join('')}<p class="muted">Marco futuro: lucro acumulado ${s.cumulativeProfit}/${R.unlockProfit}, reputação ${s.reputation}/${R.unlockReputation}%.</p>`);
+html('report',`<span>Receita <b>${s.stats.revenue}</b></span><span>Ingredientes <b>${s.stats.ingredients}</b></span><span>Atendidos <b>${s.stats.served}</b></span><span>Perdidos <b>${s.stats.lost}</b></span><span>Satisfação <b>${E.satisfaction(s)}%</b></span>`);
+}
+function setTimer(){clearInterval(timer);if(s.phase==='open'&&speed>0)timer=setInterval(()=>{s=E.step(s);render();if(s.phase==='planning')setTimer();},350/speed);}
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+if(d.action==='open'){s=E.openDay(s);placement=null;setTimer();}else if(d.action==='buy')placement={};else if(d.action==='cancel')placement=null;else if(d.action==='reset'){if(!confirm('Reiniciar a prévia?'))return;s=E.newGame();placement=null;setTimer();}else if(d.speed!==undefined){speed=+d.speed;setTimer();}else if(d.hire){const [role,tier]=d.hire.split(':');s=E.hire(s,role,+tier);}else if(d.fire)s=E.fire(s,+d.fire);else if(d.move)placement={id:+d.move};else if(d.sell){s=E.sell(s,+d.sell);placement=null;}else if(d.cell!==undefined&&placement){const i=+d.cell,c={x:i%R.width,z:Math.floor(i/R.width)};s=E.place(s,c,placement.id);placement=null;}render();});render();
+</script></body></html>

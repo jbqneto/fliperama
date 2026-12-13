@@ -1,0 +1,14 @@
+node_modules/
+dist/
+games/*/node_modules/
+games/*/dist/
+.vercel/
+
+# secrets: real env files and keys never go to git; *.example templates stay tracked
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*credentials*.json

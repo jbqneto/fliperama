@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fliperama</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23ff3ea5%27/%3E%3C/svg%3E" />
+  <meta name="description" content="Uma coleção de jogos para navegador." />
+  <style>
+    :root {
+      --bg: #0c0a1d;
+      --panel: #171432;
+      --ink: #f4f1ff;
+      --muted: #a79fd0;
+      --neon: #ff3ea5;
+      --cyan: #3ee6ff;
+      --lime: #b6ff3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% -10%, #2a1a5c 0%, var(--bg) 60%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+      text-shadow: 0 0 12px rgba(255, 62, 165, 0.7), 0 0 40px rgba(255, 62, 165, 0.35);
+    }
+    .tagline {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.4rem;
+      background: var(--panel);
+      border: 1px solid #2f2a5c;
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(62, 230, 255, 0.25);
+      outline: none;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--cyan);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #241f4d;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .play {
+      margin-top: 0.4rem;
+      font-weight: 700;
+      color: var(--lime);
+    }
+    .status, footer {
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fliperama</h1>
+    <p class="tagline">Escolha um jogo e jogue direto no navegador.</p>
+  </header>
+  <main>
+    <p class="status" id="status">Carregando jogos…</p>
+    <section class="grid" id="games" aria-live="polite"></section>
+  </main>
+  <footer>Cada jogo roda no seu próprio navegador, sem instalação.</footer>
+
+  <script>
+    // Renders the game list from games.json; each card opens /<slug>/.
+    (async () => {
+      const list = document.getElementById('games');
+      const status = document.getElementById('status');
+      try {
+        const res = await fetch('games.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const games = await res.json();
+        const cards = [];
+        for (const game of games) {
+          const a = document.createElement('a');
+          a.className = 'card';
+          a.href = `${game.slug}/`;
+
+          const h2 = document.createElement('h2');
+          h2.textContent = game.title;
+
+          const p = document.createElement('p');
+          p.textContent = game.description;
+
+          const tags = document.createElement('div');
+          tags.className = 'tags';
+          for (const t of game.tech) {
+            const span = document.createElement('span');
+            span.className = 'tag';
+            span.textContent = t;
+            tags.append(span);
+          }
+
+          const play = document.createElement('span');
+          play.className = 'play';
+          play.textContent = 'Jogar →';
+
+          a.append(h2, p, tags, play);
+          cards.push(a);
+        }
+        // only swap in the list once every card rendered, so a failure never leaves a partial list
+        list.replaceChildren(...cards);
+        status.remove();
+      } catch (err) {
+        list.replaceChildren();
+        status.textContent = 'Não foi possível carregar a lista de jogos.';
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>

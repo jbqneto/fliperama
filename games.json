@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "chariot-threejs",
+    "title": "Project Chariot",
+    "description": "Corrida de bigas em arenas greco-romanas, com poderes míticos.",
+    "tech": [
+      "Three.js",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "game-phaser-neto-castlevania",
+    "title": "Neto: Caçador das Sombras",
+    "description": "Plataforma 2D com personagem próprio e cena jogável.",
+    "tech": [
+      "Phaser",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "hearth-and-ale",
+    "title": "Hearth & Ale",
+    "description": "Tycoon de taverna medieval: contrate, organize o salão e abra as portas.",
+    "tech": [
+      "React",
+      "Three.js"
+    ]
+  },
+  {
+    "slug": "pac-man",
+    "title": "Maze Chase",
+    "description": "Labirinto inspirado em Pac-Man, com fantasmas e pontuação.",
+    "tech": [
+      "Three.js",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "rpg-fantasy-medieval",
+    "title": "Vale of Eldermere",
+    "description": "Exploração em 3D de um RPG de alta fantasia medieval.",
+    "tech": [
+      "Three.js",
+      "React",
+      "Rapier"
+    ]
+  },
+  {
+    "slug": "rune-tactics",
+    "title": "Rune Tactics",
+    "description": "Tático por turnos em 3D: campanha de 5 estágios e batalha rápida.",
+    "tech": [
+      "Three.js",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "siegebound-phaser",
+    "title": "Siegebound",
+    "description": "Artilharia 2D com balística, vento e destruição de terreno.",
+    "tech": [
+      "Phaser",
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "forest-showcase-scaffold",
+    "title": "Forest — Showcase",
+    "description": "Cena 3D de floresta com foco em fidelidade visual e desempenho no navegador.",
+    "tech": [
+      "Three.js",
+      "TypeScript"
+    ]
+  }
+]

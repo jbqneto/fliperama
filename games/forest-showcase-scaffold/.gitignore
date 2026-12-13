@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+.vite/
+
+# Logs and temp files
+*.log
+npm-debug.log*
+.cache/
+tmp/
+coverage/
+
+# Test/browser artifacts
+playwright-report/
+test-results/
+screenshots-tmp/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

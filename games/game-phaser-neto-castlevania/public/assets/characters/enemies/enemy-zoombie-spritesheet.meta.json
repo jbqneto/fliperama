@@ -1,0 +1,116 @@
+{
+  "image": "enemy-zoombie-spritesheet.png",
+  "frameWidth": 384,
+  "frameHeight": 320,
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 7,
+  "frames": [
+    {
+      "index": 0,
+      "name": "walk-1",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 1,
+      "name": "walk-2",
+      "cell": {
+        "x": 384,
+        "y": 0,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 2,
+      "name": "walk-3",
+      "cell": {
+        "x": 768,
+        "y": 0,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 3,
+      "name": "walk-4",
+      "cell": {
+        "x": 1152,
+        "y": 0,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 4,
+      "name": "death-1",
+      "cell": {
+        "x": 0,
+        "y": 320,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 5,
+      "name": "death-2",
+      "cell": {
+        "x": 384,
+        "y": 320,
+        "width": 384,
+        "height": 320
+      }
+    },
+    {
+      "index": 6,
+      "name": "death-3",
+      "cell": {
+        "x": 768,
+        "y": 320,
+        "width": 384,
+        "height": 320
+      }
+    }
+  ],
+  "animations": {
+    "walk": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "death": [
+      4,
+      5,
+      6
+    ]
+  },
+  "animationSettings": {
+    "walk": {
+      "frameRate": 6,
+      "repeat": -1
+    },
+    "death": {
+      "frameRate": 7,
+      "repeat": 0
+    }
+  },
+  "physics": {
+    "body": {
+      "width": 72,
+      "height": 224,
+      "offsetX": 156,
+      "offsetY": 78
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "note": "Spritesheet normalizada a partir da arte gerada por IA. O oitavo frame da grade está vazio. Revise visualmente o alinhamento dos pés antes da versão final."
+}

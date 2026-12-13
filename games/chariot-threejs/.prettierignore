@@ -1,0 +1,6 @@
+node_modules
+dist
+coverage
+public/assets/**/*.glb
+public/assets/**/*.gltf
+public/assets/**/*.bin

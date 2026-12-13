@@ -1,0 +1,134 @@
+:root {
+  --ink: #f7f7ff;
+  --neon: #29a8ff;
+  --pac: #ffd400;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #05050c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { min-width: 320px; overscroll-behavior: none; }
+
+.game-shell { position: relative; width: 100%; height: 100%; }
+.game-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hud {
+  display: flex;
+  gap: clamp(14px, 4vw, 34px);
+  align-items: flex-start;
+  padding: clamp(10px, 2.5vw, 18px) clamp(14px, 3vw, 24px);
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.hud-stat span {
+  font-size: clamp(9px, 1.4vw, 11px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 55%);
+}
+
+.hud-stat strong {
+  font-size: clamp(17px, 3vw, 25px);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px rgb(41 168 255 / 70%);
+}
+
+.hud-lives > span:last-child { display: flex; gap: 5px; padding-top: 5px; }
+
+/* A wedge, so a life reads as the player at a glance. */
+.life {
+  width: clamp(12px, 2.2vw, 17px);
+  aspect-ratio: 1;
+  background: var(--pac);
+  border-radius: 50%;
+  clip-path: polygon(100% 22%, 50% 50%, 100% 78%, 100% 100%, 0 100%, 0 0, 100% 0);
+  box-shadow: 0 0 12px rgb(255 212 0 / 60%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto;
+  background: radial-gradient(circle at center, rgb(3 3 12 / 55%), rgb(3 3 12 / 88%));
+}
+
+.overlay[hidden] { display: none; }
+
+.overlay-title {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 66px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--pac);
+  text-shadow: 0 0 30px rgb(255 212 0 / 55%);
+}
+
+.overlay-hint {
+  margin: 0;
+  font-size: clamp(12px, 2.4vw, 16px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 70%);
+}
+
+.touch-pad {
+  position: absolute;
+  right: clamp(14px, 4vw, 30px);
+  bottom: clamp(14px, 4vw, 30px);
+  display: none;
+  grid-template-areas: '. up .' 'left . right' '. down .';
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.touch-button {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgb(41 168 255 / 45%);
+  border-radius: 14px;
+  background: rgb(10 14 34 / 72%);
+  color: var(--ink);
+  font-size: 19px;
+  backdrop-filter: blur(6px);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.touch-button:active { background: rgb(41 168 255 / 35%); }
+.touch-up { grid-area: up; }
+.touch-left { grid-area: left; }
+.touch-down { grid-area: down; }
+.touch-right { grid-area: right; }
+
+/* Only offer the d-pad where there is no keyboard. */
+@media (pointer: coarse) {
+  .touch-pad { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life { box-shadow: none; }
+  .hud-stat strong { text-shadow: none; }
+}

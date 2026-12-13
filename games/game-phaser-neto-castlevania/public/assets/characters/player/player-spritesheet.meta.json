@@ -1,0 +1,168 @@
+{
+  "image": "player-spritesheet.png",
+  "frameWidth": 224,
+  "frameHeight": 160,
+  "columns": 4,
+  "rows": 4,
+  "frames": [
+    {
+      "index": 0,
+      "name": "idle",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 1,
+      "name": "walk-1",
+      "cell": {
+        "x": 224,
+        "y": 0,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 2,
+      "name": "walk-2",
+      "cell": {
+        "x": 448,
+        "y": 0,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 3,
+      "name": "walk-3",
+      "cell": {
+        "x": 672,
+        "y": 0,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 4,
+      "name": "run-1",
+      "cell": {
+        "x": 0,
+        "y": 160,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 5,
+      "name": "run-2",
+      "cell": {
+        "x": 224,
+        "y": 160,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 6,
+      "name": "run-3",
+      "cell": {
+        "x": 448,
+        "y": 160,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 7,
+      "name": "run-4",
+      "cell": {
+        "x": 672,
+        "y": 160,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 8,
+      "name": "jump",
+      "cell": {
+        "x": 0,
+        "y": 320,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 9,
+      "name": "crouch",
+      "cell": {
+        "x": 224,
+        "y": 320,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 10,
+      "name": "attack-1",
+      "cell": {
+        "x": 448,
+        "y": 320,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 11,
+      "name": "attack-2",
+      "cell": {
+        "x": 672,
+        "y": 320,
+        "width": 224,
+        "height": 160
+      }
+    },
+    {
+      "index": 12,
+      "name": "attack-3",
+      "cell": {
+        "x": 0,
+        "y": 480,
+        "width": 224,
+        "height": 160
+      }
+    }
+  ],
+  "animations": {
+    "idle": [
+      0
+    ],
+    "walk": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "run": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "jump": [
+      8
+    ],
+    "crouch": [
+      9
+    ],
+    "attack": [
+      10,
+      11,
+      12
+    ]
+  },
+  "note": "Spritesheet derivada de concept art gerada por IA. Recomenda-se revisão manual no Aseprite antes da versão final."
+}

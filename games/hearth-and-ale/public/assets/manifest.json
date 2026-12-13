@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "budgetEUR": 0,
+  "externalAssets": [],
+  "hudKit": {
+    "source": "Kit local fornecido para Hearth & Ale, autorizado no brief-hud-rodada2.md",
+    "date": "2026-12-13",
+    "costEUR": 0,
+    "license": "Uso local no projeto conforme brief. Autoria e licença de redistribuição não documentadas.",
+    "files": [
+      {
+        "path": "assets/hud/clean/icon_background.png",
+        "original": "assets/hud/icon_background.png",
+        "sha256": "82a930164f8ca88ab01f8e556deac10c594bbfad584f40ed7df59b66236b863a"
+      },
+      {
+        "path": "assets/hud/clean/icon_menu.png",
+        "original": "assets/hud/icon_menu.png",
+        "sha256": "8f15e5608bd2304db63f179704a3cc31e9ef6c69d73b1a2ad891bd2959e00643"
+      },
+      {
+        "path": "assets/hud/clean/icon_staff.png",
+        "original": "assets/hud/icon_staff.png",
+        "sha256": "a13692974e26ea4822b1a54fe0adab34fdd3e0e6f1d982489423adc240dcc0f0"
+      },
+      {
+        "path": "assets/hud/clean/icon_tables.png",
+        "original": "assets/hud/icon_tables.png",
+        "sha256": "df1e2f262a00533319c3950621f08eedfc9920ae43e61785e08465d98494af72"
+      },
+      {
+        "path": "assets/hud/clean/icon_upgrades.png",
+        "original": "assets/hud/icon_upgrades.png",
+        "sha256": "274d8ecb141ff13c1d800fb529090db7f8a0484fc09513c0fabbe52ba41ba4ba"
+      },
+      {
+        "path": "assets/hud/clean/kit_meio_1.png",
+        "original": "assets/hud/kit_meio.png",
+        "sha256": "43ebf1df27b546b77b22c04af1f4498031d70a7ce7f4f48faf0d8fefac392bb7"
+      },
+      {
+        "path": "assets/hud/clean/kit_meio_2.png",
+        "original": "assets/hud/kit_meio.png",
+        "sha256": "05506c330cc845f0552f8b494e430b6a5507c02463de1453438bc1a463be5d40"
+      },
+      {
+        "path": "assets/hud/clean/kit_meio_3.png",
+        "original": "assets/hud/kit_meio.png",
+        "sha256": "1504d4b29ab39ac75da1ba77e048e702f128b9a62058e052ec97dae452f7eb21"
+      }
+    ]
+  },
+  "placeholders": [
+    {
+      "id": "procedural-tavern",
+      "source": "src/rendering/TavernScene.tsx",
+      "type": "original procedural Three.js geometry",
+      "status": "integrated low-poly models",
+      "costEUR": 0
+    },
+    {
+      "id": "procedural-characters",
+      "source": "src/rendering/character.ts",
+      "type": "original Three.js SkinnedMesh",
+      "rig": "11 bones, rigid vertex weights",
+      "animationClips": [],
+      "status": "integrated procedural poses",
+      "costEUR": 0
+    }
+  ],
+  "requiredFieldsForImport": [
+    "id",
+    "sourceUrl",
+    "author",
+    "license",
+    "licenseEvidenceUrl",
+    "verifiedAt",
+    "costEUR",
+    "localPath",
+    "format",
+    "sha256",
+    "scaleMeters",
+    "footprint",
+    "rig",
+    "animationClips",
+    "commercialUse",
+    "redistributionConditions"
+  ],
+  "policy": "Verify per-asset terms before import. No paid assets or ambiguous commercial rights in release. Keep approved GLB local and document attribution.",
+  "localGeneratedUI": [
+    {
+      "id": "attendant",
+      "localPath": "public/assets/ui/attendant.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "e5d133a1e7cd040e892fcd7f974e821aa755f42e759a4b5f27ec6cbc87c0b8ab",
+      "status": "integrated"
+    },
+    {
+      "id": "calendar",
+      "localPath": "public/assets/ui/calendar.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "3733eb65a33bca71d4060249e5abbcc7d2914aa07989f31b206b2ad90546d04a",
+      "status": "integrated"
+    },
+    {
+      "id": "chair",
+      "localPath": "public/assets/ui/chair.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "da92a0e147f9f28ee050defcd27a2823939ef8e12e75395ba087bbc84a92867f",
+      "status": "integrated"
+    },
+    {
+      "id": "cook",
+      "localPath": "public/assets/ui/cook.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "d462687c5f7ce7c328cf484d32187feffd3db003fc1693d2ddb5bbfad8a687ea",
+      "status": "integrated"
+    },
+    {
+      "id": "gold",
+      "localPath": "public/assets/ui/gold.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "50cb4269181e40a447a564ccb1d6805c5dceecb2091ae4ded9692a8e481fe1a4",
+      "status": "integrated"
+    },
+    {
+      "id": "lock",
+      "localPath": "public/assets/ui/lock.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "1f95ddb6b6715ba4b1fe680f7e3b7c1ad4f25959f5c2fb8ab54c7974d3b6055e",
+      "status": "optional; not integrated"
+    },
+    {
+      "id": "profit",
+      "localPath": "public/assets/ui/profit.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "cbc65e30792a4de4844f0968f148438032eb3a1a8d207b9b098194ac4dcfbeea",
+      "status": "integrated"
+    },
+    {
+      "id": "reputation",
+      "localPath": "public/assets/ui/reputation.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "6e47b7dbf519c14cebb8a710ade55d48be4b378e026b8b5b9f3c648a3a381b8c",
+      "status": "integrated"
+    },
+    {
+      "id": "satisfaction",
+      "localPath": "public/assets/ui/satisfaction.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "1550ea16c6ea53683c870a0788ffa10df66f872c82d6d691d4fe959ebaec71e4",
+      "status": "integrated"
+    },
+    {
+      "id": "table",
+      "localPath": "public/assets/ui/table.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "99cc723c89a2a8edacacf8d61b54f4fecf2ce244c1f3a286d1cf851fabe09fc1",
+      "status": "optional; not integrated"
+    },
+    {
+      "id": "tankard",
+      "localPath": "public/assets/ui/tankard.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "7fbed13a5edc20645107d1a5f54f818fe7db001076be87b2c43fe9eeab281f58",
+      "status": "integrated"
+    },
+    {
+      "id": "upgrades",
+      "localPath": "public/assets/ui/upgrades.svg",
+      "format": "svg",
+      "source": "original vector icon created for this project package",
+      "costEUR": 0,
+      "sha256": "f0a0b7d8417ce66b04665043afb177bb23c8761e5f9409e667813da7fd1eb927",
+      "status": "optional; not integrated"
+    }
+  ]
+}

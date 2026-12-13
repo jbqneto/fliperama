@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "example-horse",
+      "type": "racer-component",
+      "runtimePath": "/assets/racers/example-horse.glb",
+      "sourcePath": "art-source/example-horse.blend",
+      "author": "REPLACE_ME",
+      "sourceUrl": "REPLACE_ME",
+      "license": "REPLACE_ME",
+      "commercialUseAllowed": false,
+      "attributionRequired": false,
+      "notes": "Example only. Do not treat as licensed production content."
+    }
+  ]
+}
